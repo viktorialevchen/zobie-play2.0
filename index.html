@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ЗОМБИ и горох</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .box {
+      background-image: url(game.png);
+      height: 800px;
+      background-size: 100% 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .shooter {
+      width: 80px;
+      position: absolute;
+    }
+    .zombies {
+      width: 80px;
+      position: absolute;
+      cursor: pointer;
+    }
+   
+  </style>
+</head>
+<body>
+  <div class="box">
+ 
+
+    <!-- ГОРОХ -->
+    <img class="shooter" src="peashooter.png" style="top: 200px; left:540px">
+    <img class="shooter" src="peashooter.png" style="top: 300px; left:540px">
+    <img class="shooter" src="peashooter.png" style="top: 400px; left:540px">
+    <img class="shooter" src="peashooter.png" style="top: 500px; left:540px">
+    <img class="shooter" src="peashooter.png" style="top: 600px; left:540px">
+
+    <!-- ЗОМБИ -->
+    <img class="zombies" src="zombie1.png" style="top: 180px; left: 1200px;">
+    <img class="zombies" src="zombie2.png" style="top: 280px; left: 1200px;">
+    <img class="zombies" src="zombie2.png" style="top: 380px; left: 1200px;">
+    <img class="zombies" src="zombie4.png" style="top: 480px; left: 1200px;">
+    <img class="zombies" src="zombie4.png" style="top: 580px; left: 1200px;">
+
+ 
+  </div>
+
+  <script>
+    const zombies = document.querySelectorAll(".zombies");
+    const shooters = document.querySelectorAll(".shooter");
+    const scoreText = document.querySelector(".score");
+    const winMessage = document.querySelector(".win-message");
+
+
+
+    window.onload = function() {
+      zombies.forEach((zombie) => {
+        let left = parseInt(zombie.style.left);
+        let alive = true;
+        let speed = Math.random() * 0.5 + 0.3;
+
+        const interval = setInterval(() => {
+          if (!alive) return;
+          left -= speed;
+          zombie.style.left = left + "px";
+
+          if (left <= 540) { 
+            clearInterval(interval);
+            zombie.style.opacity = 0.5;
+            alert("💀 Зомби съел горох!");
+          }
+        }, 30);
+
+        zombie.addEventListener("click", () => {
+          if (!alive) return;
+          alive = false;
+          zombie.style.display = "none";
+          clearInterval(interval);
+        });
+      });
+    };
+
+ 
+  </script>
+</body>
+</html>
